@@ -25,7 +25,7 @@ export default async function NoticiasPage({ searchParams }: { searchParams: Pro
     }
     const ITEMS_PER_PAGE = 10;
     
-    const allNews = await getNews(120);
+    const allNews = await getNews();
     const totalPages = Math.ceil(allNews.length / ITEMS_PER_PAGE);
     if (currentPage > 1 && totalPages > 0 && currentPage > totalPages) {
         notFound();

@@ -21,6 +21,7 @@ const staticRoutes = [
   '/futebol',
   '/basquete',
   '/volei',
+  '/e-sports',
   '/olimpicos',
   '/historia',
   '/titulos',
@@ -39,7 +40,7 @@ const staticRoutes = [
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [news, columns, history, vozTorcedor, reportagens, raiox, authors] =
     await Promise.all([
-      getNews(120),
+      getNews(1000),
       getColumns(80),
       getHistoryArticles(50),
       getVozTorcedores(60),

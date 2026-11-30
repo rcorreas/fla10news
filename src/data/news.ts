@@ -62,7 +62,7 @@ const fromFirestore = (doc: any): NewsArticle => {
 };
 
 const RECENT_NEWS_LIMIT = 15;
-const SHARED_NEWS_LIMIT = 120;
+const SHARED_NEWS_LIMIT = 1000;
 
 async function getCachedRecentNews(): Promise<NewsArticle[]> {
     return cachedQuery(
@@ -100,7 +100,7 @@ async function getCachedPublishedNews(): Promise<NewsArticle[]> {
                 .filter(news => news.status !== 'draft' && news.publishedAt <= now)
                 .slice(0, SHARED_NEWS_LIMIT);
         },
-        { ttlMs: 180_000 }
+        { ttlMs: 600_000 }
     );
 }
 

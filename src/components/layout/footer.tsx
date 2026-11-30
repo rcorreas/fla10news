@@ -35,6 +35,7 @@ const categoryLinks = [
   { href: "/futebol", label: "Futebol" },
   { href: "/basquete", label: "Basquete" },
   { href: "/volei", label: "Vôlei" },
+  { href: "/e-sports", label: "E-Sports" },
   { href: "/olimpicos", label: "Olímpicos" },
 ];
 
