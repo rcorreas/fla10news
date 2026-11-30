@@ -35,7 +35,6 @@ const categoryLinks = [
   { href: "/futebol", label: "Futebol" },
   { href: "/basquete", label: "Basquete" },
   { href: "/volei", label: "Vôlei" },
-  { href: "/e-sports", label: "E-Sports" },
   { href: "/olimpicos", label: "Olímpicos" },
 ];
 
@@ -70,7 +69,7 @@ export function Footer() {
       {/* Main Footer Section */}
       <div className="bg-accent text-accent-foreground py-12">
         <div className="container mx-auto px-4">
-          
+
           {/* Top part: Logo, description, and social icons */}
           <div className="flex flex-col md:flex-row justify-between items-center text-center md:text-left gap-8 mb-10">
             <div className="flex-1">
@@ -102,7 +101,7 @@ export function Footer() {
               </Link>
             </div>
           </div>
-          
+
           <Separator className="bg-white/10 mb-10" />
 
           {/* Bottom part: Link columns */}
@@ -116,12 +115,12 @@ export function Footer() {
                 <FooterLink href="/colunas">Colunas</FooterLink>
               </ul>
             </div>
-            
+
             <div>
               <FooterSectionTitle>Categorias</FooterSectionTitle>
               <ul className="space-y-2">
                 {categoryLinks.map(link => (
-                    <FooterLink key={link.href} href={link.href}>{link.label}</FooterLink>
+                  <FooterLink key={link.href} href={link.href}>{link.label}</FooterLink>
                 ))}
               </ul>
             </div>
@@ -150,7 +149,7 @@ export function Footer() {
           </div>
         </div>
       </div>
-      
+
       {/* Bottom bar */}
       <div className="bg-accent text-accent-foreground border-t border-white/10">
         <div className="container mx-auto flex flex-col md:flex-row items-center justify-between py-4 px-4 text-xs">

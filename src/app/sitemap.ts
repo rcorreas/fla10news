@@ -21,7 +21,6 @@ const staticRoutes = [
   '/futebol',
   '/basquete',
   '/volei',
-  '/e-sports',
   '/olimpicos',
   '/historia',
   '/titulos',
