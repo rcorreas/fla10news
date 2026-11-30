@@ -56,7 +56,9 @@ export async function generateMetadata(
     title: metaTitle,
     description: desc,
     keywords: [article.focusKeyword || '', ...(article.secondaryKeywords || '').split(',').map(k => k.trim())].filter(Boolean),
-    robots: isDraft ? { index: false, follow: false } : undefined,
+    robots: isDraft
+      ? { index: false, follow: false }
+      : { index: true, follow: true, 'max-image-preview': 'large' },
     alternates: {
       canonical: url,
     },

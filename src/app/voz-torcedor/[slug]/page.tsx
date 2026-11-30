@@ -48,6 +48,9 @@ export async function generateMetadata(
     title: metaTitle,
     description: desc,
     keywords: [voz.focusKeyword || '', ...(voz.secondaryKeywords || '').split(',').map(k => k.trim())].filter(Boolean),
+    robots: voz.status === 'draft'
+      ? { index: false, follow: false }
+      : { index: true, follow: true, 'max-image-preview': 'large' },
     alternates: {
       canonical: url,
     },

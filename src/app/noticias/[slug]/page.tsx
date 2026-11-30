@@ -56,7 +56,9 @@ export async function generateMetadata(
     title: metaTitle,
     description: desc,
     keywords: [article.focusKeyword || '', ...(article.secondaryKeywords || '').split(',').map(k => k.trim())].filter(Boolean),
-    robots: isDraft ? { index: false, follow: false } : undefined,
+    robots: isDraft
+      ? { index: false, follow: false }
+      : { index: true, follow: true, 'max-image-preview': 'large' },
     alternates: {
       canonical: url,
     },
@@ -275,7 +277,6 @@ export default async function ArticlePage({
           </div>
 
           <h1 className="font-headline text-4xl md:text-5xl font-bold leading-tight mb-4">{article.title}</h1>
-          <h2 className="sr-only">Acompanhe todos os detalhes desta notícia do Flamengo hoje, informações exclusivas e fique por dentro das últimas contratações do Flamengo.</h2>
           <div className="flex items-center justify-between text-sm text-muted-foreground">
             <div>
                 <span>Por <Link href={`/autor/${slugify(article.author || 'Redacao NRN')}`} className="hover:underline hover:text-[#FF073A] transition-colors">{article.author || 'Redação NRN'}</Link></span> &bull; <span>{articleDate}</span>

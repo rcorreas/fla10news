@@ -49,6 +49,7 @@ export async function generateMetadata(
   return {
     title: tirinha.title,
     description: desc,
+    robots: { index: true, follow: true, 'max-image-preview': 'large' },
     alternates: {
       canonical: url,
     },
