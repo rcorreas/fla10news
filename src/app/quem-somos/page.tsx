@@ -56,7 +56,7 @@ export default async function QuemSomosPage() {
               slug,
               nome: authorData?.name || authorDetails?.author || 'Colunista',
               cargo: 'Colunista',
-              bio: authorData?.description || authorDetails?.authorDescription || 'Em breve! Descrição do colunista será adicionada em breve.',
+              bio: authorData?.description || authorDetails?.authorDescription || 'Colunista de opinião e análises sobre o Flamengo no portal FLA10 News.',
               iniciais: (authorData?.name || authorDetails?.author || 'C').substring(0, 2).toUpperCase(),
               avatarUrl: authorData?.image || authorDetails?.authorImage,
           };

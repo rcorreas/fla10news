@@ -2,11 +2,9 @@ import type { MetadataRoute } from 'next';
 import { getNews } from '@/data/news';
 import { getColumns } from '@/data/columns';
 import { getHistoryArticles } from '@/data/history';
-import { getVideos } from '@/data/videos';
 import { getVozTorcedores } from '@/data/voz-torcedor';
 import { getReportagens } from '@/data/reportagens';
 import { getRaiox } from '@/data/raiox';
-import { getTirinhas } from '@/data/tirinhas';
 import { getAuthors } from '@/data/authors';
 import { absoluteUrl } from '@/lib/site';
 
@@ -18,14 +16,11 @@ const staticRoutes = [
   '/colunas',
   '/reportagens',
   '/raio-x',
-  '/tirinhas',
-  '/videos',
   '/flahistoria',
   '/voz-torcedor',
   '/futebol',
   '/basquete',
   '/volei',
-  '/e-sports',
   '/olimpicos',
   '/historia',
   '/titulos',
@@ -33,7 +28,6 @@ const staticRoutes = [
   '/ct',
   '/socio-torcedor',
   '/quem-somos',
-  '/contato',
   '/fale-conosco',
   '/trabalhe-conosco',
   '/responsabilidade',
@@ -43,16 +37,14 @@ const staticRoutes = [
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [news, columns, history, videos, vozTorcedor, reportagens, raiox, tirinhas, authors] =
+  const [news, columns, history, vozTorcedor, reportagens, raiox, authors] =
     await Promise.all([
       getNews(120),
       getColumns(80),
       getHistoryArticles(50),
-      getVideos(60),
       getVozTorcedores(60),
       getReportagens(50),
       getRaiox(50),
-      getTirinhas(50),
       getAuthors(),
     ]);
 
@@ -100,20 +92,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     })),
-    ...videos.filter(isPublished).map((item) => ({
-      url: absoluteUrl(`/videos/${item.slug}`),
-      lastModified: item.publishedAt,
-      changeFrequency: 'weekly' as const,
-      priority: 0.7,
-    })),
     ...vozTorcedor.filter(isPublished).map((item) => ({
       url: absoluteUrl(`/voz-torcedor/${item.slug}`),
-      lastModified: item.publishedAt,
-      changeFrequency: 'weekly' as const,
-      priority: 0.6,
-    })),
-    ...tirinhas.filter((item) => item.slug).map((item) => ({
-      url: absoluteUrl(`/tirinhas/${item.slug}`),
       lastModified: item.publishedAt,
       changeFrequency: 'weekly' as const,
       priority: 0.6,

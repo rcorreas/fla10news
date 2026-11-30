@@ -49,9 +49,7 @@ export async function generateMetadata(
   return {
     title: video.title,
     description: desc,
-    robots: video.status === 'draft'
-      ? { index: false, follow: false }
-      : { index: true, follow: true, 'max-image-preview': 'large' },
+    robots: { index: false, follow: true },
     alternates: {
       canonical: url,
     },

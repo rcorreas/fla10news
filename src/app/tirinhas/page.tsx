@@ -1,4 +1,10 @@
+import type { Metadata } from 'next'
 import { formatPublishedTime } from '@/lib/utils';
+
+export const metadata: Metadata = {
+  title: 'Fla10 Tirinhas',
+  robots: { index: false, follow: true },
+};
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'

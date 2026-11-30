@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { formatPublishedTime } from '@/lib/utils';
 
 import * as React from 'react';
@@ -21,6 +22,23 @@ const VALID_CATEGORIES: { [key: string]: string } = {
 };
 
 export const revalidate = 60;
+
+export async function generateMetadata({ params }: { params: Promise<{ category: string }> }): Promise<Metadata> {
+  const { category } = await params;
+  const categoryName = VALID_CATEGORIES[category];
+  if (!categoryName) {
+    return { title: 'Categoria não encontrada', robots: { index: false, follow: false } };
+  }
+  const newsInCategory = await getNewsByCategory(categoryName);
+  return {
+    title: `Notícias de ${categoryName}`,
+    description: `Últimas notícias e análises sobre o ${categoryName} do Flamengo no FLA10 News.`,
+    robots:
+      newsInCategory.length === 0
+        ? { index: false, follow: true }
+        : { index: true, follow: true, 'max-image-preview': 'large' },
+  };
+}
 
 export async function generateStaticParams() {
   return Object.keys(VALID_CATEGORIES).map((slug) => ({
@@ -53,7 +71,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
 
             {newsInCategory.length === 0 ? (
                 <div className="text-center py-12">
-                    <p className="text-muted-foreground">Nenhuma notícia encontrada para esta categoria. Volte em breve!</p>
+                    <p className="text-muted-foreground">Ainda não há notícias publicadas nesta categoria.</p>
                 </div>
             ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">

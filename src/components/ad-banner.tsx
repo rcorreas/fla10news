@@ -1,26 +1,16 @@
-import { cn } from "@/lib/utils"
-
+/**
+ * Placeholder de publicidade mantido como componente nulo até a aprovação
+ * e inserção dos blocos reais do Google AdSense, evitando caixas vazias
+ * ("Publicidade 728x90") e estouro de largura no mobile.
+ */
 export function AdBanner({
-  className,
-  width,
-  height,
+  className: _className,
+  width: _width,
+  height: _height,
 }: {
-  className?: string
-  width: number
-  height: number
+  className?: string;
+  width: number;
+  height: number;
 }) {
-  return (
-    <div
-      className={cn(
-        "mx-auto flex items-center justify-center rounded-lg border border-dashed bg-muted/30 text-center text-muted-foreground",
-        className
-      )}
-      style={{ width: `${width}px`, height: `${height}px` }}
-    >
-      <div>
-        <p className="text-sm font-medium">Publicidade</p>
-        <p className="text-xs">{`${width}x${height}`}</p>
-      </div>
-    </div>
-  )
+  return null;
 }
