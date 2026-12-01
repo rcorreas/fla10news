@@ -140,7 +140,6 @@ export function Footer() {
               <FooterSectionTitle>Institucional</FooterSectionTitle>
               <ul className="space-y-2">
                 <FooterLink href="/quem-somos">Quem Somos</FooterLink>
-                <FooterLink href="/contato">Contato</FooterLink>
                 <FooterLink href="/fale-conosco">Fale Conosco</FooterLink>
                 <FooterLink href="/trabalhe-conosco">Trabalhe Conosco</FooterLink>
                 <FooterLink href="/responsabilidade">Responsabilidade</FooterLink>

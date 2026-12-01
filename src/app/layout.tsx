@@ -82,12 +82,6 @@ export default function RootLayout({
           crossOrigin="anonymous"
           strategy="afterInteractive"
         />
-        
-        {/* AdsKeeper Loader */}
-        <Script 
-          src="https://jsc.adskeeper.com/site/1101178.js" 
-          strategy="afterInteractive" 
-        />
       </head>
       <body className="min-h-screen bg-background font-body antialiased flex flex-col">
         <JsonLd
