@@ -40,6 +40,9 @@ const teamCrests: Record<string, string> = {
   "Ind. del Valle": "https://i.imgur.com/iQQ32wC.png",
   "Coritiba": "https://i.imgur.com/0YPgMw8.png",
   "Coritiba FC": "https://i.imgur.com/0YPgMw8.png",
+  "Boavista": "/escudos/boavista.png",
+  "Boavista-RJ": "/escudos/boavista.png",
+  "Boavista SC": "/escudos/boavista.png",
 };
 
 
