@@ -244,7 +244,7 @@ export default async function HistoryArticlePage({
 
   const decodeBrackets = (str: string) => str.replace(/&#91;/g, '[').replace(/&#93;/g, ']').replace(/&lsqb;/g, '[').replace(/&rsqb;/g, ']');
   const decodedArticleContent = article.content ? decodeBrackets(article.content) : '';
-  const rawContent = decodedArticleContent ? insertVideoIntoContent(decodedArticleContent, article.videoUrl) : '';
+  const rawContent = decodedArticleContent ? insertVideoIntoContent(decodedArticleContent, article.videoUrl, article.videoUrl2, article.videoUrl3) : '';
   const paragraphs = rawContent ? parseContent(rawContent) : [];
   const midPoint = Math.floor(paragraphs.length / 2);
   const firstHalf = paragraphs.slice(0, midPoint).join('\n');

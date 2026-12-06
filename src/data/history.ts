@@ -12,6 +12,8 @@ export type HistoryArticle = {
     image2?: string;
     imageCredit2?: string;
     videoUrl?: string;
+    videoUrl2?: string;
+    videoUrl3?: string;
     slug: string;
     publishedAt: Date;
     content: string;
@@ -65,6 +67,8 @@ const fromFirestore = (doc: any): HistoryArticle => {
         image2: data.image2,
         imageCredit2: data.imageCredit2,
         videoUrl: data.videoUrl,
+        videoUrl2: data.videoUrl2 || '',
+        videoUrl3: data.videoUrl3 || '',
         slug: data.slug || '',
         publishedAt: data.publishedAt instanceof Timestamp ? data.publishedAt.toDate() : new Date(),
         content: data.content || '',

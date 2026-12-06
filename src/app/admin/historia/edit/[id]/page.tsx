@@ -160,6 +160,16 @@ export default function EditHistoriaPage() {
                 <Input id="videoUrl" name="videoUrl" type="url" defaultValue={article.videoUrl || ''} placeholder="https://www.youtube.com/watch?v=..." />
                 <p className="text-xs text-muted-foreground">Opcional. Para escolher a posição exata do vídeo no texto, digite <strong>[video]</strong> dentro do conteúdo abaixo.</p>
             </div>
+            <div className="grid gap-2">
+                <Label htmlFor="videoUrl2">Link do Vídeo 2 (YouTube)</Label>
+                <Input id="videoUrl2" name="videoUrl2" type="url" defaultValue={article.videoUrl2 || ''} placeholder="https://www.youtube.com/watch?v=..." />
+                <p className="text-xs text-muted-foreground">Opcional. Digite <strong>[video2]</strong> dentro do conteúdo abaixo para exibir este vídeo.</p>
+            </div>
+            <div className="grid gap-2">
+                <Label htmlFor="videoUrl3">Link do Vídeo 3 (YouTube)</Label>
+                <Input id="videoUrl3" name="videoUrl3" type="url" defaultValue={article.videoUrl3 || ''} placeholder="https://www.youtube.com/watch?v=..." />
+                <p className="text-xs text-muted-foreground">Opcional. Digite <strong>[video3]</strong> dentro do conteúdo abaixo para exibir este vídeo.</p>
+            </div>
             <Separator />
             <div className="space-y-4 bg-muted/50 p-4 rounded-lg">
               <h3 className="font-medium text-lg">SEO (Google)</h3>
