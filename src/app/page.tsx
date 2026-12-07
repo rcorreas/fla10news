@@ -46,6 +46,7 @@ import { ShareButton } from '@/components/share-button'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { slugify, formatPublishedTime } from '@/lib/utils';
 import { getNextMatchStats, getCampaignStatsList } from '@/data/stats';
+import { getTodayViews } from '@/data/analytics';
 import { getRecentMatches } from '@/data/match-center';
 import { NextMatchWidget, CampaignWidget } from '@/components/home/stats-widgets';
 import { RecentMatchesWidget } from '@/components/home/recent-matches';
@@ -94,6 +95,7 @@ export default async function Home() {
     raioxList,
     reportagensList,
     allTirinhas,
+    todayViews,
   ] = await Promise.all([
     getNews(12),
     getColumns(3),
@@ -104,6 +106,7 @@ export default async function Home() {
     getRaiox(1),
     getReportagens(1),
     getTirinhas(1),
+    getTodayViews(),
   ]);
   const galleryItems = allGalleryTotal.slice(0, 1);
 
@@ -142,10 +145,7 @@ export default async function Home() {
       }
   }
 
-  // Devido ao limite de cota do Firestore, não podemos baixar todo o banco de dados
-  // em cada requisição para calcular totalViews e newsTodayCount. 
-  // Valores estáticos ou aproximados baseados nos itens recentes.
-  const totalViews = 1543200; // Valor ilustrativo. O ideal seria manter em um documento global 'stats'
+  const totalViews = todayViews;
   
   const isToday = (dateField: string | Date | undefined) => {
     if (!dateField) return false;
@@ -200,7 +200,7 @@ export default async function Home() {
                         </div>
                         <div>
                             <ActiveReaders totalViews={totalViews} />
-                            <p className="text-sm text-muted-foreground">Leitores ativos</p>
+                            <p className="text-sm text-muted-foreground">Leitores ativos hoje</p>
                         </div>
                     </div>
                     <div className="flex items-center justify-center gap-4 py-4 md:py-0">
