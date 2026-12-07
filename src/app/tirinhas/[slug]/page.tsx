@@ -1,5 +1,5 @@
-import { garantirSessaoServidor } from '@/lib/server-session';
 import { CommentsSection } from '@/components/comments-section';
+import { ArticleViewTracker } from '@/components/article-view-tracker';
 import { formatPublishedTime, getSocialMetaImageUrl } from '@/lib/utils';
 import Image from 'next/image'
 import Link from 'next/link'
@@ -89,23 +89,7 @@ export default async function TirinhaPage({ params }: { params: Promise<{ slug: 
     notFound()
   }
 
-  // Increment dynamic view count in Firebase asynchronously (non-blocking for SSR)
-  void (async () => {
-    try {
-      const docRef = doc(db, 'tirinhas', tirinha.id);
-      await garantirSessaoServidor();
-      await updateDoc(docRef, {
-        views: increment(1)
-      });
-    } catch (err) {
-      console.error("Error incrementing tirinha views:", err);
-    }
-    try {
-      await incrementDailyViews();
-    } catch (err) {
-      console.error("Error incrementing daily views:", err);
-    }
-  })();
+  // A visualização é contabilizada no cliente via <ArticleViewTracker /> para ignorar robôs/crawlers.
 
   const publishDate = format(tirinha.publishedAt, "dd 'de' MMMM 'de' yyyy", { locale: ptBR });
   const pageUrl = absoluteUrl(`/tirinhas/${tirinha.slug}`);
@@ -142,6 +126,7 @@ export default async function TirinhaPage({ params }: { params: Promise<{ slug: 
       </div>
 
       <article>
+        <ArticleViewTracker type="tirinhas" id={tirinha.id} />
         <header className="container mx-auto mb-8 relative">
           <div className="text-right mb-2">
             <Link href="/tirinhas" className="text-sm text-primary font-bold hover:underline">

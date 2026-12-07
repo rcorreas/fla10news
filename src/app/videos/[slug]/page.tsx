@@ -1,5 +1,5 @@
-import { garantirSessaoServidor } from '@/lib/server-session';
 import { CommentsSection } from '@/components/comments-section';
+import { ArticleViewTracker } from '@/components/article-view-tracker';
 import { formatPublishedTime, formatDurationISO , getSocialMetaImageUrl } from '@/lib/utils';
 import Image from 'next/image'
 import Link from 'next/link'
@@ -128,26 +128,7 @@ export default async function VideoPage({
       );
   }
 
-  // Increment dynamic view count in Firebase asynchronously (non-blocking for SSR, ignore static fallbacks)
-  void (async () => {
-    if (video.id && !video.id.startsWith('static')) {
-      try {
-        const videoRef = doc(db, 'videos', video.id);
-        await garantirSessaoServidor();
-        await updateDoc(videoRef, {
-          views: increment(1)
-        });
-      } catch (err) {
-        console.error("Error incrementing video views:", err);
-      }
-    }
-    try {
-      const { incrementDailyViews } = await import('@/data/analytics');
-      await incrementDailyViews();
-    } catch (err) {
-      console.error("Error incrementing daily views:", err);
-    }
-  })();
+  // A visualização é contabilizada no cliente via <ArticleViewTracker /> para ignorar robôs/crawlers.
 
   const videoId = video.videoUrl ? getYouTubeId(video.videoUrl) : null;
   const videoDate = format(video.publishedAt, "dd 'de' MMMM 'de' yyyy", { locale: ptBR });
@@ -178,6 +159,7 @@ export default async function VideoPage({
         }}
       />
       <article>
+        <ArticleViewTracker type="videos" id={video.id} />
         <header className="mb-8">
           <div className="flex justify-between items-center mb-4">
             <Badge variant="default">{video.category}</Badge>

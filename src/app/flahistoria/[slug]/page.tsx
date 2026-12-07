@@ -1,5 +1,5 @@
-import { garantirSessaoServidor } from '@/lib/server-session';
 import { CommentsSection } from '@/components/comments-section';
+import { ArticleViewTracker } from '@/components/article-view-tracker';
 import { getSocialMetaImageUrl } from '@/lib/utils';
 
 import Image from 'next/image'
@@ -216,26 +216,7 @@ export default async function HistoryArticlePage({
       );
   }
 
-  // Increment dynamic view count in Firebase asynchronously (non-blocking for SSR, ignore static fallbacks)
-  void (async () => {
-    if (article.id && !article.id.startsWith('static')) {
-      try {
-        const articleRef = doc(db, 'history', article.id);
-        await garantirSessaoServidor();
-        await updateDoc(articleRef, {
-          views: increment(1)
-        });
-      } catch (err) {
-        console.error("Error incrementing history article views:", err);
-      }
-    }
-    try {
-      const { incrementDailyViews } = await import('@/data/analytics');
-      await incrementDailyViews();
-    } catch (err) {
-      console.error("Error incrementing daily views:", err);
-    }
-  })();
+  // A visualização é contabilizada no cliente via <ArticleViewTracker /> para ignorar robôs/crawlers.
 
   const otherArticles = allArticles.filter(a => a.slug !== article.slug).slice(0, 3);
   const articleDate = format(article.publishedAt, "dd 'de' MMMM 'de' yyyy", { locale: ptBR });
@@ -300,6 +281,7 @@ export default async function HistoryArticlePage({
       </div>
 
       <article>
+        <ArticleViewTracker type="flahistoria" id={article.id} />
         <header className="mb-8">
           <div className="flex justify-between items-center mb-4">
             <Badge variant="default">História</Badge>

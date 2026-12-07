@@ -1,5 +1,5 @@
-import { garantirSessaoServidor } from '@/lib/server-session';
 import { CommentsSection } from '@/components/comments-section';
+import { ArticleViewTracker } from '@/components/article-view-tracker';
 import { formatPublishedTime, slugify , getSocialMetaImageUrl } from '@/lib/utils';
 import Image from 'next/image'
 import Link from 'next/link'
@@ -104,23 +104,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     notFound()
   }
 
-  // Increment dynamic view count in Firebase asynchronously (non-blocking for SSR)
-  void (async () => {
-    try {
-      const raioxRef = doc(db, 'raiox', article.id);
-      await garantirSessaoServidor();
-      await updateDoc(raioxRef, {
-        views: increment(1)
-      });
-    } catch (err) {
-      console.error("Error incrementing raiox views:", err);
-    }
-    try {
-      await incrementDailyViews();
-    } catch (err) {
-      console.error("Error incrementing daily views:", err);
-    }
-  })();
+  // A visualização é contabilizada no cliente via <ArticleViewTracker /> para ignorar robôs/crawlers.
 
   const articleDate = format(article.publishedAt, "dd 'de' MMMM 'de' yyyy", { locale: ptBR });
   const articleUrl = absoluteUrl(`/raio-x/${article.slug}`);
@@ -213,6 +197,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         }}
       />
       <article>
+        <ArticleViewTracker type="raio-x" id={article.id} />
         <header className="mb-8">
           <div className="flex justify-between items-center mb-4">
             <Badge variant="default">{article.category}</Badge>

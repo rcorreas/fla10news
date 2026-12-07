@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import { CommentsSection } from '@/components/comments-section'
+import { ArticleViewTracker } from '@/components/article-view-tracker'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Badge } from '@/components/ui/badge'
@@ -113,11 +114,7 @@ export default async function VozTorcedorPage({
       );
   }
   
-  // Increment views asynchronously (non-blocking for SSR)
-  void Promise.allSettled([
-    incrementVozTorcedorViews(voz.id),
-    incrementDailyViews(),
-  ]);
+  // A visualização é contabilizada no cliente via <ArticleViewTracker /> para ignorar robôs/crawlers.
   
   const otherVoz = allVoz.filter(v => v.id !== voz.id).slice(0, 2);
   const dataPublicacao = format(voz.publishedAt, "dd 'de' MMMM 'de' yyyy", { locale: ptBR });
@@ -160,6 +157,7 @@ export default async function VozTorcedorPage({
         }}
       />
       <article>
+        <ArticleViewTracker type="voz-torcedor" id={voz.id} />
         <header className="mb-8">
           <div className="flex justify-between items-center mb-4">
             <Badge variant="default" className="flex items-center gap-2"><MessageSquare className="w-4 h-4"/> A Voz do Torcedor</Badge>
