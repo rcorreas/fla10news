@@ -18,6 +18,9 @@ export const metadata: Metadata = {
   keywords: 'notícias do flamengo, notícias do flamengo hoje, flamengo hoje, notícias do flamengo contratações, Clube de Regatas do Flamengo',
   alternates: {
     canonical: '/',
+    types: {
+      'application/rss+xml': [{ url: '/rss.xml', title: `${siteName} RSS Feed` }],
+    },
   },
   robots: {
     index: true,
