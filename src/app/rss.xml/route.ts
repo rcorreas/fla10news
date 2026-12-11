@@ -89,8 +89,8 @@ export async function GET() {
       <pubDate>${item.publishedAt.toUTCString()}</pubDate>
       <category>${escapeXml(item.category)}</category>
       <description>${escapeXml(item.description)}</description>
-      <enclosure url="${escapeXml(item.image)}" type="image/jpeg" />
-      <media:content url="${escapeXml(item.image)}" medium="image" />
+      <enclosure url="${escapeXml(item.image)}" length="0" type="image/jpeg" />
+      <media:content url="${escapeXml(item.image)}" medium="image" type="image/jpeg" />
     </item>`
     )
     .join('\n');
