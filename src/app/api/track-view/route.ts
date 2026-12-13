@@ -2,7 +2,6 @@ import { NextResponse } from 'next/server';
 import { doc, increment, updateDoc } from 'firebase/firestore/lite';
 import { db, withTimeout } from '@/lib/firebase';
 import { garantirSessaoServidor } from '@/lib/server-session';
-import { incrementDailyViews } from '@/data/analytics';
 
 const COLLECTION_BY_TYPE: Record<string, string> = {
   noticias: 'news',
@@ -39,15 +38,12 @@ export async function POST(request: Request) {
     }
 
     await garantirSessaoServidor();
-    await Promise.allSettled([
-      withTimeout(
-        updateDoc(doc(db, collectionName, id), {
-          views: increment(1),
-        }),
-        5000
-      ),
-      incrementDailyViews(),
-    ]);
+    await withTimeout(
+      updateDoc(doc(db, collectionName, id), {
+        views: increment(1),
+      }),
+      5000
+    );
 
     return new NextResponse(null, { status: 204 });
   } catch (err) {
