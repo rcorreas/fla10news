@@ -1,23 +1,17 @@
 'use client';
 
 import { useEffect } from 'react';
+import { trackArticleView } from '@/app/actions/analytics';
+import type { TrackableContentType } from '@/lib/analytics-utils';
 
 interface ArticleViewTrackerProps {
-  type:
-    | 'noticias'
-    | 'colunas'
-    | 'reportagens'
-    | 'raio-x'
-    | 'tirinhas'
-    | 'voz-torcedor'
-    | 'flahistoria'
-    | 'videos';
+  type: TrackableContentType;
   id: string;
 }
 
 /**
  * Registra a visualização apenas em navegadores reais (ignorando robôs/crawlers)
- * e evita duplicidade na mesma sessão do navegador.
+ * via Server Action (evita bloqueio por AdBlockers) e evita duplicidade na mesma sessão.
  */
 export function ArticleViewTracker({ type, id }: ArticleViewTrackerProps) {
   useEffect(() => {
@@ -32,18 +26,7 @@ export function ArticleViewTracker({ type, id }: ArticleViewTrackerProps) {
       // sessionStorage pode estar bloqueado em modo privado restrito; segue normalmente
     }
 
-    const payload = JSON.stringify({ type, id });
-    if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
-      const blob = new Blob([payload], { type: 'application/json' });
-      navigator.sendBeacon('/api/track-view', blob);
-    } else {
-      fetch('/api/track-view', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: payload,
-        keepalive: true,
-      }).catch(() => {});
-    }
+    trackArticleView(type, id).catch(() => {});
   }, [type, id]);
 
   return null;

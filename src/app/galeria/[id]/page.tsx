@@ -3,8 +3,8 @@ import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getGalleryItemById, incrementGalleryItemViews } from '@/data/gallery';
-import { incrementDailyViews } from '@/data/analytics';
+import { getGalleryItemById } from '@/data/gallery';
+import { ArticleViewTracker } from '@/components/article-view-tracker';
 import { Eye, ArrowLeft } from 'lucide-react';
 import { ShareButton } from '@/components/share-button';
 import { absoluteUrl } from '@/lib/site';
@@ -63,12 +63,11 @@ export default async function GalleryItemPage({ params }: { params: Promise<{ id
     notFound();
   }
 
-  // Increment views
-  await incrementGalleryItemViews(item.id);
-  await incrementDailyViews();
+  // A visualização é contabilizada no cliente via <ArticleViewTracker /> para ignorar robôs/crawlers.
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-7xl">
+      <ArticleViewTracker type="galeria" id={item.id} />
       <div className="mb-8 flex justify-center">
          <AdBanner width={728} height={90} />
       </div>
@@ -99,7 +98,7 @@ export default async function GalleryItemPage({ params }: { params: Promise<{ id
               <div className="flex flex-col gap-2 text-sm text-muted-foreground mb-6">
                 {item.artist && <span className="font-medium text-foreground">Por {item.artist}</span>}
                 <span>{new Date(item.date).toLocaleDateString('pt-BR')}</span>
-                <span className="flex items-center gap-1.5"><Eye className="h-4 w-4" /> {(item.views || 0) + 1} visualizações</span>
+                <span className="flex items-center gap-1.5"><Eye className="h-4 w-4" /> {item.views || 0} visualizações</span>
               </div>
             </div>
 
